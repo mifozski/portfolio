@@ -1,341 +1,529 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Andrey Efimov - Full-stack Developer | Portfolio</title>
-    <meta name="description" content="Full-stack web developer specializing in React, Next.js, Node.js, and modern web technologies. Building responsive digital experiences and innovative web applications.">
-    <meta name="keywords" content="full-stack developer, web developer, React developer, Next.js, Node.js, JavaScript, TypeScript, portfolio, software engineer">
-    <meta name="author" content="Andrey Efimov">
-    
+    <meta
+      name="description"
+      content="Full-stack web developer specializing in React, Next.js, Node.js, and modern web technologies. Building responsive digital experiences and innovative web applications."
+    />
+    <meta
+      name="keywords"
+      content="full-stack developer, web developer, React developer, Next.js, Node.js, JavaScript, TypeScript, portfolio, software engineer"
+    />
+    <meta name="author" content="Andrey Efimov" />
+
     <!-- Open Graph / Facebook -->
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://mysticeggs.xyz/">
-    <meta property="og:title" content="Andrey Efimov - Full-stack Developer | Portfolio">
-    <meta property="og:description" content="Full-stack web developer specializing in React, Next.js, Node.js, and modern web technologies. Building responsive digital experiences and innovative web applications.">
-    <meta property="og:image" content="https://mysticeggs.xyz/assets/me.jpg">
-    
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://mysticeggs.xyz/" />
+    <meta
+      property="og:title"
+      content="Andrey Efimov - Full-stack Developer | Portfolio"
+    />
+    <meta
+      property="og:description"
+      content="Full-stack web developer specializing in React, Next.js, Node.js, and modern web technologies. Building responsive digital experiences and innovative web applications."
+    />
+    <meta property="og:image" content="https://mysticeggs.xyz/assets/me.jpg" />
+
     <!-- Twitter -->
-    <meta property="twitter:card" content="summary_large_image">
-    <meta property="twitter:url" content="https://mysticeggs.xyz/">
-    <meta property="twitter:title" content="Andrey Efimov - Full-stack Developer | Portfolio">
-    <meta property="twitter:description" content="Full-stack web developer specializing in React, Next.js, Node.js, and modern web technologies. Building responsive digital experiences and innovative web applications.">
-    <meta property="twitter:image" content="https://mysticeggs.xyz/assets/me.jpg">
-    
+    <meta property="twitter:card" content="summary_large_image" />
+    <meta property="twitter:url" content="https://mysticeggs.xyz/" />
+    <meta
+      property="twitter:title"
+      content="Andrey Efimov - Full-stack Developer | Portfolio"
+    />
+    <meta
+      property="twitter:description"
+      content="Full-stack web developer specializing in React, Next.js, Node.js, and modern web technologies. Building responsive digital experiences and innovative web applications."
+    />
+    <meta
+      property="twitter:image"
+      content="https://mysticeggs.xyz/assets/me.jpg"
+    />
+
     <!-- Canonical URL -->
-    <link rel="canonical" href="https://mysticeggs.xyz/">
-    
+    <link rel="canonical" href="https://mysticeggs.xyz/" />
+
     <!-- Favicon -->
-    <link rel="icon" type="image/png" href="assets/navLogo.png">
-    
+    <link rel="icon" type="image/png" href="assets/navLogo.png" />
+
     <!-- Theme Color -->
-    <meta name="theme-color" content="#000000">
-    
+    <meta name="theme-color" content="#000000" />
+
     <!-- Structured Data -->
     <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "Person",
-      "name": "Andrey Efimov",
-      "jobTitle": "Full-stack Developer",
-      "url": "https://mysticeggs.xyz/",
-      "image": "https://mysticeggs.xyz/assets/me.jpg",
-      "sameAs": [],
-      "knowsAbout": ["React", "Next.js", "Node.js", "JavaScript", "TypeScript", "MongoDB", "HTML", "CSS", "Tailwind CSS"],
-      "description": "Full-stack web developer specializing in React, Next.js, Node.js, and modern web technologies."
-    }
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Andrey Efimov",
+        "jobTitle": "Full-stack Developer",
+        "url": "https://mysticeggs.xyz/",
+        "image": "https://mysticeggs.xyz/assets/me.jpg",
+        "sameAs": [],
+        "knowsAbout": [
+          "React",
+          "Next.js",
+          "Node.js",
+          "JavaScript",
+          "TypeScript",
+          "MongoDB",
+          "HTML",
+          "CSS",
+          "Tailwind CSS"
+        ],
+        "description": "Full-stack web developer specializing in React, Next.js, Node.js, and modern web technologies."
+      }
     </script>
-    
-    <link rel="stylesheet" href="styles/main.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-</head>
-<body>
+
+    <link rel="stylesheet" href="styles/main.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+  </head>
+  <body>
     <!-- Navigation -->
     <nav class="navbar" id="navbar">
-        <div class="nav-container">
-            <a href="#home" class="nav-logo">
-                <img src="assets/navLogo.png" alt="Andrey Efimov Portfolio Logo" class="logo-img" width="40" height="40">
-            </a>
-            <ul class="nav-menu" id="nav-menu">
-                <li class="nav-item">
-                    <a href="#home" class="nav-link">Home</a>
-                </li>
-                <li class="nav-item">
-                    <a href="#about" class="nav-link">About</a>
-                </li>
-                <li class="nav-item">
-                    <a href="#skills" class="nav-link">Skills</a>
-                </li>
-                <li class="nav-item">
-                    <a href="#projects" class="nav-link">Projects</a>
-                </li>
-                <li class="nav-item">
-                    <a href="photos.html" class="nav-link">Photos</a>
-                </li>
-                <li class="nav-item">
-                    <a href="#contact" class="nav-link">Contact</a>
-                </li>
-            </ul>
-            <div class="nav-toggle" id="nav-toggle">
-                <span class="bar"></span>
-                <span class="bar"></span>
-                <span class="bar"></span>
-            </div>
+      <div class="nav-container">
+        <a href="#home" class="nav-logo">
+          <img
+            src="assets/navLogo.png"
+            alt="Andrey Efimov Portfolio Logo"
+            class="logo-img"
+            width="40"
+            height="40"
+          />
+        </a>
+        <ul class="nav-menu" id="nav-menu">
+          <li class="nav-item">
+            <a href="#home" class="nav-link">Home</a>
+          </li>
+          <li class="nav-item">
+            <a href="#about" class="nav-link">About</a>
+          </li>
+          <li class="nav-item">
+            <a href="#skills" class="nav-link">Skills</a>
+          </li>
+          <li class="nav-item">
+            <a href="#projects" class="nav-link">Projects</a>
+          </li>
+          <li class="nav-item">
+            <a href="photos.html" class="nav-link">Photos</a>
+          </li>
+          <li class="nav-item">
+            <a href="#contact" class="nav-link">Contact</a>
+          </li>
+        </ul>
+        <div class="nav-toggle" id="nav-toggle">
+          <span class="bar"></span>
+          <span class="bar"></span>
+          <span class="bar"></span>
         </div>
+      </div>
     </nav>
 
     <main>
-    <!-- Main Section -->
-    <section id="home" class="main-section">
+      <!-- Main Section -->
+      <section id="home" class="main-section">
         <div class="main-container">
-            <div class="main-content">
-                <p class="main-subtitle">Available for freelance and full-time roles</p>
-                <h1 class="main-title">
-                    Hi, I'm <span class="accent-text">Andrey</span>
-                </h1>
-                <h1 class="main-title">I build web products people love to use</h1>
-                <p class="main-description">
-                    Full-stack developer focused on shipping fast, scalable products with
-                    clean UX and reliable architecture. I help startups and teams turn
-                    ideas into production-ready features that improve retention, conversion,
-                    and user satisfaction.
+          <div class="main-content">
+            <p class="main-subtitle">
+              Available for freelance and full-time roles
+            </p>
+            <h1 class="main-title">
+              Hi, I'm <span class="accent-text">Andrey</span>
+            </h1>
+            <h1 class="main-title">I build web products people love to use</h1>
+            <p class="main-description">
+              Full-stack developer focused on shipping fast, scalable products
+              with clean UX and reliable architecture. I help startups and teams
+              turn ideas into production-ready features that improve retention,
+              conversion, and user satisfaction.
+            </p>
+            <div class="hero-cta">
+              <a href="#contact" class="cta-button cta-primary">Hire Me</a>
+              <a href="#projects" class="cta-button cta-secondary"
+                >View Projects</a
+              >
+            </div>
+            <div class="hero-proof">
+              <div class="proof-item">
+                <span class="proof-title">Product-minded</span>
+                <p class="proof-text">
+                  I prioritize business impact, not just code quality.
                 </p>
-                <div class="hero-cta">
-                    <a href="#contact" class="cta-button cta-primary">Hire Me</a>
-                    <a href="#projects" class="cta-button cta-secondary">View Projects</a>
-                </div>
-                <div class="hero-proof">
-                    <div class="proof-item">
-                        <span class="proof-title">Product-minded</span>
-                        <p class="proof-text">I prioritize business impact, not just code quality.</p>
-                    </div>
-                    <div class="proof-item">
-                        <span class="proof-title">Fast Delivery</span>
-                        <p class="proof-text">Clear communication and predictable execution from day one.</p>
-                    </div>
-                    <div class="proof-item">
-                        <span class="proof-title">Modern Stack</span>
-                        <p class="proof-text">React, TypeScript, Node.js, plus AI-assisted workflows with Cursor and effective prompting for faster delivery.</p>
-                    </div>
-                </div>
-                <div class="social-links">
-                    <a href="#contact" class="social-link" aria-label="Contact section">
-                        <i class="fas fa-comments"></i>
-                    </a>
-                    <a href="#projects" class="social-link" aria-label="Projects section">
-                        <i class="fas fa-code"></i>
-                    </a>
-                    <a href="mailto:mifozski@gmail.com" class="social-link" aria-label="Email Andrey">
-                        <i class="fas fa-envelope"></i>
-                    </a>
-                </div>
+              </div>
+              <div class="proof-item">
+                <span class="proof-title">Fast Delivery</span>
+                <p class="proof-text">
+                  Clear communication and predictable execution from day one.
+                </p>
+              </div>
+              <div class="proof-item">
+                <span class="proof-title">Modern Stack</span>
+                <p class="proof-text">
+                  React, TypeScript, Node.js, plus AI-assisted workflows with
+                  Cursor and effective prompting for faster delivery.
+                </p>
+              </div>
             </div>
+            <div class="social-links">
+              <a
+                href="#contact"
+                class="social-link"
+                aria-label="Contact section"
+              >
+                <i class="fas fa-comments"></i>
+              </a>
+              <a
+                href="#projects"
+                class="social-link"
+                aria-label="Projects section"
+              >
+                <i class="fas fa-code"></i>
+              </a>
+              <a
+                href="mailto:mifozski@gmail.com"
+                class="social-link"
+                aria-label="Email Andrey"
+              >
+                <i class="fas fa-envelope"></i>
+              </a>
+            </div>
+          </div>
         </div>
-    </section>
+      </section>
 
-    <!-- About Section -->
-    <section id="about" class="about-section">
+      <!-- About Section -->
+      <section id="about" class="about-section">
         <div class="container">
-            <div class="about-grid">
-                <div class="about-content">
-                    <p class="section-label">About</p>
-                    <h2 class="section-title">Who I Am</h2>
-                    <p class="about-text">
-                        I'm a full-stack developer who enjoys taking ownership of features from
-                        idea to launch. I work across frontend and backend, collaborate closely
-                        with product teams, and focus on building solutions that are fast,
-                        maintainable, and easy for users to adopt.
-                    </p>
-                    <p class="about-text">
-                        If you're hiring or need help delivering a product quickly,
-                        <a href="#contact" class="text-link">let's talk about your project.</a>
-                    </p>
-                </div>
-                <div class="about-image-wrapper">
-                    <img src="assets/me.jpg" alt="Andrey Efimov - Full-stack Developer" class="about-image" width="400" height="400">
-                </div>
+          <div class="about-grid">
+            <div class="about-content">
+              <p class="section-label">About</p>
+              <h2 class="section-title">Who I Am</h2>
+              <p class="about-text">
+                I'm a full-stack developer who enjoys taking ownership of
+                features from idea to launch. I work across frontend and
+                backend, collaborate closely with product teams, and focus on
+                building solutions that are fast, maintainable, and easy for
+                users to adopt.
+              </p>
+              <p class="about-text">
+                If you're hiring or need help delivering a product quickly,
+                <a href="#contact" class="text-link"
+                  >let's talk about your project.</a
+                >
+              </p>
             </div>
+            <div class="about-image-wrapper">
+              <img
+                src="assets/me.jpg"
+                alt="Andrey Efimov - Full-stack Developer"
+                class="about-image"
+                width="400"
+                height="400"
+              />
+            </div>
+          </div>
         </div>
-    </section>
+      </section>
 
-    <!-- Skills Section -->
-    <section id="skills" class="skills-section">
+      <!-- Skills Section -->
+      <section id="skills" class="skills-section">
         <div class="container">
-            <p class="section-label">Skills</p>
-            <h2 class="section-title">What I Can Do</h2>
-            <div class="skills-grid">
-                <div class="skill-card">
-                    <div class="skill-content">
-                        <img src="assets/skills/html.png" alt="HTML" class="skill-icon">
-                        <h3>HTML</h3>
-                    </div>
-                </div>
-                <div class="skill-card">
-                    <div class="skill-content">
-                        <img src="assets/skills/css.png" alt="CSS" class="skill-icon">
-                        <h3>CSS</h3>
-                    </div>
-                </div>
-                <div class="skill-card">
-                    <div class="skill-content">
-                        <img src="assets/skills/javascript.png" alt="JavaScript" class="skill-icon">
-                        <h3>JavaScript</h3>
-                    </div>
-                </div>
-                <div class="skill-card">
-                    <div class="skill-content">
-                        <img src="assets/skills/react.png" alt="React" class="skill-icon">
-                        <h3>React</h3>
-                    </div>
-                </div>
-                <div class="skill-card">
-                    <div class="skill-content">
-                        <img src="assets/skills/nextjs.png" alt="Next.js" class="skill-icon">
-                        <h3>Next.js</h3>
-                    </div>
-                </div>
-                <div class="skill-card">
-                    <div class="skill-content">
-                        <img src="assets/skills/node.png" alt="Node.js" class="skill-icon">
-                        <h3>Node.js</h3>
-                    </div>
-                </div>
-                <div class="skill-card">
-                    <div class="skill-content">
-                        <img src="assets/skills/mongo.png" alt="MongoDB" class="skill-icon">
-                        <h3>MongoDB</h3>
-                    </div>
-                </div>
-                <div class="skill-card">
-                    <div class="skill-content">
-                        <img src="assets/skills/tailwind.png" alt="Tailwind CSS" class="skill-icon">
-                        <h3>Tailwind CSS</h3>
-                    </div>
-                </div>
+          <p class="section-label">Skills</p>
+          <h2 class="section-title">What I Can Do</h2>
+          <div class="skills-grid">
+            <div class="skill-card">
+              <div class="skill-content">
+                <img
+                  src="assets/skills/html.png"
+                  alt="HTML"
+                  class="skill-icon"
+                />
+                <h3>HTML</h3>
+              </div>
             </div>
+            <div class="skill-card">
+              <div class="skill-content">
+                <img src="assets/skills/css.png" alt="CSS" class="skill-icon" />
+                <h3>CSS</h3>
+              </div>
+            </div>
+            <div class="skill-card">
+              <div class="skill-content">
+                <img
+                  src="assets/skills/javascript.png"
+                  alt="JavaScript"
+                  class="skill-icon"
+                />
+                <h3>JavaScript</h3>
+              </div>
+            </div>
+            <div class="skill-card">
+              <div class="skill-content">
+                <img
+                  src="assets/skills/react.png"
+                  alt="React"
+                  class="skill-icon"
+                />
+                <h3>React</h3>
+              </div>
+            </div>
+            <div class="skill-card">
+              <div class="skill-content">
+                <img
+                  src="assets/skills/nextjs.png"
+                  alt="Next.js"
+                  class="skill-icon"
+                />
+                <h3>Next.js</h3>
+              </div>
+            </div>
+            <div class="skill-card">
+              <div class="skill-content">
+                <img
+                  src="assets/skills/node.png"
+                  alt="Node.js"
+                  class="skill-icon"
+                />
+                <h3>Node.js</h3>
+              </div>
+            </div>
+            <div class="skill-card">
+              <div class="skill-content">
+                <img
+                  src="assets/skills/mongo.png"
+                  alt="MongoDB"
+                  class="skill-icon"
+                />
+                <h3>MongoDB</h3>
+              </div>
+            </div>
+            <div class="skill-card">
+              <div class="skill-content">
+                <img
+                  src="assets/skills/tailwind.png"
+                  alt="Tailwind CSS"
+                  class="skill-icon"
+                />
+                <h3>Tailwind CSS</h3>
+              </div>
+            </div>
+          </div>
         </div>
-    </section>
+      </section>
 
-    <!-- Projects Section -->
-    <section id="projects" class="projects-section">
+      <!-- Projects Section -->
+      <section id="projects" class="projects-section">
         <div class="container">
-            <p class="section-label">Projects</p>
-            <h2 class="section-title">What I've Built</h2>
-            <div class="projects-grid">
-                <a href="projects/mininote.html" class="project-card">
-                    <img src="assets/projects/mininote.png" alt="MiniNote - Real-time collaborative note-taking PWA with folders and rich-text editing" class="project-image" width="600" height="400">
-                    <div class="project-overlay">
-                        <h3 class="project-title">MiniNote</h3>
-                        <p class="project-tech">TypeScript, Loro CRDT, ProseMirror</p>
-                        <span class="project-link">More Info</span>
-                    </div>
-                </a>
-                <a href="projects/sqlite-wasm-viewer.html" class="project-card">
-                    <img src="assets/projects/sqlite-wasm-viewer.png" alt="SQLite Wasm Viewer - Web-based SQLite browser for OPFS databases" class="project-image" width="600" height="400">
-                    <div class="project-overlay">
-                        <h3 class="project-title">SQLite Wasm Viewer</h3>
-                        <p class="project-tech">TypeScript, SQLite Wasm, OPFS</p>
-                        <span class="project-link">More Info</span>
-                    </div>
-                </a>
-                <a href="projects/pr-killer.html" class="project-card">
-                    <img src="assets/projects/prKiller.png" alt="PR Killer - Unity game project by Andrey Efimov" class="project-image" width="600" height="400">
-                    <div class="project-overlay">
-                        <h3 class="project-title">PR Killer</h3>
-                        <p class="project-tech">Unity, C#</p>
-                        <span class="project-link">More Info</span>
-                    </div>
-                </a>
-                <a href="projects/quick-switcher.html" class="project-card">
-                    <img src="assets/projects/quick-switcher-2.png" alt="Quick Switcher - Productivity app for finding and opening internet links" class="project-image" width="600" height="400">
-                    <div class="project-overlay">
-                        <h3 class="project-title">Quick Switcher</h3>
-                        <p class="project-tech">Electron, TypeScript</p>
-                        <span class="project-link">More Info</span>
-                    </div>
-                </a>
-                <a href="projects/file-sharer.html" class="project-card">
-                    <img src="assets/projects/file-sharer.png" alt="File Sharer - Peer-to-peer file sharing application using WebRTC" class="project-image" width="600" height="400">
-                    <div class="project-overlay">
-                        <h3 class="project-title">File Sharer</h3>
-                        <p class="project-tech">Electron, TypeScript, WebRTC</p>
-                        <span class="project-link">More Info</span>
-                    </div>
-                </a>
-            </div>
+          <p class="section-label">Projects</p>
+          <h2 class="section-title">What I've Built</h2>
+          <div class="projects-grid">
+            <a href="projects/mininote.html" class="project-card">
+              <img
+                src="assets/projects/mininote.png"
+                alt="MiniNote - Real-time collaborative note-taking PWA with folders and rich-text editing"
+                class="project-image"
+                width="600"
+                height="400"
+              />
+              <div class="project-overlay">
+                <h3 class="project-title">MiniNote</h3>
+                <p class="project-tech">TypeScript, Loro CRDT, ProseMirror</p>
+                <span class="project-link">More Info</span>
+              </div>
+            </a>
+            <a href="projects/sqlite-wasm-viewer.html" class="project-card">
+              <img
+                src="assets/projects/sqlite-wasm-viewer.png"
+                alt="SQLite Wasm Viewer - Web-based SQLite browser for OPFS databases"
+                class="project-image"
+                width="600"
+                height="400"
+              />
+              <div class="project-overlay">
+                <h3 class="project-title">SQLite Wasm Viewer</h3>
+                <p class="project-tech">TypeScript, SQLite Wasm, OPFS</p>
+                <span class="project-link">More Info</span>
+              </div>
+            </a>
+            <a href="projects/pr-killer.html" class="project-card">
+              <img
+                src="assets/projects/prKiller.png"
+                alt="PR Killer - Unity game project by Andrey Efimov"
+                class="project-image"
+                width="600"
+                height="400"
+              />
+              <div class="project-overlay">
+                <h3 class="project-title">PR Killer</h3>
+                <p class="project-tech">Unity, C#</p>
+                <span class="project-link">More Info</span>
+              </div>
+            </a>
+            <a href="projects/quick-switcher.html" class="project-card">
+              <img
+                src="assets/projects/quick-switcher.png"
+                alt="Quick Switcher - Productivity app for finding and opening internet links"
+                class="project-image"
+                width="600"
+                height="400"
+              />
+              <div class="project-overlay">
+                <h3 class="project-title">Quick Switcher</h3>
+                <p class="project-tech">Electron, TypeScript</p>
+                <span class="project-link">More Info</span>
+              </div>
+            </a>
+            <a href="projects/file-sharer.html" class="project-card">
+              <img
+                src="assets/projects/file-sharer.png"
+                alt="File Sharer - Peer-to-peer file sharing application using WebRTC"
+                class="project-image"
+                width="600"
+                height="400"
+              />
+              <div class="project-overlay">
+                <h3 class="project-title">File Sharer</h3>
+                <p class="project-tech">Electron, TypeScript, WebRTC</p>
+                <span class="project-link">More Info</span>
+              </div>
+            </a>
+          </div>
         </div>
-    </section>
+      </section>
 
-    <!-- Contact Section -->
-    <section id="contact" class="contact-section">
+      <!-- Contact Section -->
+      <section id="contact" class="contact-section">
         <div class="container">
-            <p class="section-label">Contact</p>
-            <h2 class="section-title">Get In Touch</h2>
-            <div class="contact-grid">
-                <div class="contact-info">
-                    <div class="contact-image-wrapper">
-                        <img src="assets/contact.jpg" alt="Contact Andrey Efimov - Full-stack Developer" class="contact-image" width="400" height="300">
-                    </div>
-                    <div class="contact-details">
-                        <h2>Andrey Efimov</h2>
-                        <p>Full-stack Developer</p>
-                        <p class="contact-text">I am available for full-time positions. Contact me and let's talk.</p>
-                    </div>
-                    <div class="contact-social">
-                        <p class="contact-social-label">Connect with me</p>
-                        <div class="contact-social-links">
-                            <a href="#home" class="contact-social-link" aria-label="Back to top">
-                                <i class="fas fa-house"></i>
-                            </a>
-                            <a href="#projects" class="contact-social-link" aria-label="Projects section">
-                                <i class="fas fa-code"></i>
-                            </a>
-                            <a href="mailto:mifozski@gmail.com" class="contact-social-link" aria-label="Email Andrey">
-                                <i class="fas fa-envelope"></i>
-                            </a>
-                        </div>
-                    </div>
+          <p class="section-label">Contact</p>
+          <h2 class="section-title">Get In Touch</h2>
+          <div class="contact-grid">
+            <div class="contact-info">
+              <div class="contact-image-wrapper">
+                <img
+                  src="assets/contact.jpg"
+                  alt="Contact Andrey Efimov - Full-stack Developer"
+                  class="contact-image"
+                  width="400"
+                  height="300"
+                />
+              </div>
+              <div class="contact-details">
+                <h2>Andrey Efimov</h2>
+                <p>Full-stack Developer</p>
+                <p class="contact-text">
+                  I am available for full-time positions. Contact me and let's
+                  talk.
+                </p>
+              </div>
+              <div class="contact-social">
+                <p class="contact-social-label">Connect with me</p>
+                <div class="contact-social-links">
+                  <a
+                    href="#home"
+                    class="contact-social-link"
+                    aria-label="Back to top"
+                  >
+                    <i class="fas fa-house"></i>
+                  </a>
+                  <a
+                    href="#projects"
+                    class="contact-social-link"
+                    aria-label="Projects section"
+                  >
+                    <i class="fas fa-code"></i>
+                  </a>
+                  <a
+                    href="mailto:mifozski@gmail.com"
+                    class="contact-social-link"
+                    aria-label="Email Andrey"
+                  >
+                    <i class="fas fa-envelope"></i>
+                  </a>
                 </div>
-                <div class="contact-form-wrapper">
-                    <form class="contact-form" id="contact-form" action="https://formsubmit.co/mifozski@gmail.com" method="POST">
-                        <div class="form-row">
-                            <div class="form-group">
-                                <label for="name" class="form-label">Name</label>
-                                <input type="text" id="name" name="name" class="form-input" required>
-                            </div>
-                            <div class="form-group">
-                                <label for="phone" class="form-label">Phone Number</label>
-                                <input type="tel" id="phone" name="phone" class="form-input">
-                            </div>
-                        </div>
-                        <div class="form-group">
-                            <label for="email" class="form-label">Email</label>
-                            <input type="email" id="email" name="email" class="form-input" required>
-                        </div>
-                        <div class="form-group">
-                            <label for="subject" class="form-label">Subject</label>
-                            <input type="text" id="subject" name="subject" class="form-input">
-                        </div>
-                        <div class="form-group">
-                            <label for="message" class="form-label">Message</label>
-                            <textarea id="message" name="message" rows="10" class="form-textarea" required></textarea>
-                        </div>
-                        <input type="hidden" name="_subject" value="New portfolio contact message">
-                        <input type="hidden" name="_captcha" value="false">
-                        <input type="hidden" name="_template" value="table">
-                        <button type="submit" class="form-button">Send Message</button>
-                    </form>
+              </div>
+            </div>
+            <div class="contact-form-wrapper">
+              <form
+                class="contact-form"
+                id="contact-form"
+                action="https://formsubmit.co/mifozski@gmail.com"
+                method="POST"
+              >
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="name" class="form-label">Name</label>
+                    <input
+                      type="text"
+                      id="name"
+                      name="name"
+                      class="form-input"
+                      required
+                    />
+                  </div>
+                  <div class="form-group">
+                    <label for="phone" class="form-label">Phone Number</label>
+                    <input
+                      type="tel"
+                      id="phone"
+                      name="phone"
+                      class="form-input"
+                    />
+                  </div>
                 </div>
+                <div class="form-group">
+                  <label for="email" class="form-label">Email</label>
+                  <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    class="form-input"
+                    required
+                  />
+                </div>
+                <div class="form-group">
+                  <label for="subject" class="form-label">Subject</label>
+                  <input
+                    type="text"
+                    id="subject"
+                    name="subject"
+                    class="form-input"
+                  />
+                </div>
+                <div class="form-group">
+                  <label for="message" class="form-label">Message</label>
+                  <textarea
+                    id="message"
+                    name="message"
+                    rows="10"
+                    class="form-textarea"
+                    required
+                  ></textarea>
+                </div>
+                <input
+                  type="hidden"
+                  name="_subject"
+                  value="New portfolio contact message"
+                />
+                <input type="hidden" name="_captcha" value="false" />
+                <input type="hidden" name="_template" value="table" />
+                <button type="submit" class="form-button">Send Message</button>
+              </form>
             </div>
-            <div class="scroll-top">
-                <a href="#home" class="scroll-top-link" aria-label="Scroll to top">
-                    <i class="fas fa-chevron-up"></i>
-                </a>
-            </div>
+          </div>
+          <div class="scroll-top">
+            <a href="#home" class="scroll-top-link" aria-label="Scroll to top">
+              <i class="fas fa-chevron-up"></i>
+            </a>
+          </div>
         </div>
-    </section>
+      </section>
     </main>
 
     <script src="scripts/main.js"></script>
-</body>
+  </body>
 </html>
