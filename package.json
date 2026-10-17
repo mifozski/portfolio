@@ -3,11 +3,11 @@
   "version": "1.0.0",
   "description": "Personal portfolio website",
   "scripts": {
-    "serve": "http-server -p 8000 -o",
+    "serve": "node node_modules/live-server/live-server.js --port=8000 --watch=.",
     "start": "npm run serve",
     "deploy": "bash deploy.sh"
   },
   "devDependencies": {
-    "http-server": "^14.1.1"
+    "live-server": "^1.2.2"
   }
 }

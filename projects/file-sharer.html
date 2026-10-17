@@ -1,131 +1,185 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>File Sharer - Peer-to-Peer File Sharing App | Andrey Efimov</title>
-    <meta name="description" content="A cross-platform file sharing application using WebRTC for peer-to-peer file transfers. Built with Electron, TypeScript, and Node.js. Supports desktop, mobile, and web clients.">
-    <meta name="keywords" content="file sharing, WebRTC, peer-to-peer, Electron, TypeScript, file transfer, P2P, Andrey Efimov">
-    
+    <meta
+      name="description"
+      content="A cross-platform file sharing application using WebRTC for peer-to-peer file transfers. Built with Electron, TypeScript, and Node.js. Supports desktop, mobile, and web clients."
+    />
+    <meta
+      name="keywords"
+      content="file sharing, WebRTC, peer-to-peer, Electron, TypeScript, file transfer, P2P, Andrey Efimov"
+    />
+
     <!-- Open Graph / Facebook -->
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://mysticeggs.xyz/portfolio/projects/file-sharer.html">
-    <meta property="og:title" content="File Sharer - Peer-to-Peer File Sharing App | Andrey Efimov">
-    <meta property="og:description" content="A cross-platform file sharing application using WebRTC for peer-to-peer file transfers. Built with Electron, TypeScript, and Node.js.">
-    <meta property="og:image" content="https://mysticeggs.xyz/portfolio/assets/projects/file-sharer.png">
-    
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:url"
+      content="https://mysticeggs.xyz/portfolio/projects/file-sharer.html"
+    />
+    <meta
+      property="og:title"
+      content="File Sharer - Peer-to-Peer File Sharing App | Andrey Efimov"
+    />
+    <meta
+      property="og:description"
+      content="A cross-platform file sharing application using WebRTC for peer-to-peer file transfers. Built with Electron, TypeScript, and Node.js."
+    />
+    <meta
+      property="og:image"
+      content="https://mysticeggs.xyz/portfolio/assets/projects/file-sharer.png"
+    />
+
     <!-- Twitter -->
-    <meta property="twitter:card" content="summary_large_image">
-    <meta property="twitter:url" content="https://mysticeggs.xyz/portfolio/projects/file-sharer.html">
-    <meta property="twitter:title" content="File Sharer - Peer-to-Peer File Sharing App | Andrey Efimov">
-    <meta property="twitter:description" content="A cross-platform file sharing application using WebRTC for peer-to-peer file transfers. Built with Electron, TypeScript, and Node.js.">
-    <meta property="twitter:image" content="https://mysticeggs.xyz/portfolio/assets/projects/file-sharer.png">
-    
+    <meta property="twitter:card" content="summary_large_image" />
+    <meta
+      property="twitter:url"
+      content="https://mysticeggs.xyz/portfolio/projects/file-sharer.html"
+    />
+    <meta
+      property="twitter:title"
+      content="File Sharer - Peer-to-Peer File Sharing App | Andrey Efimov"
+    />
+    <meta
+      property="twitter:description"
+      content="A cross-platform file sharing application using WebRTC for peer-to-peer file transfers. Built with Electron, TypeScript, and Node.js."
+    />
+    <meta
+      property="twitter:image"
+      content="https://mysticeggs.xyz/portfolio/assets/projects/file-sharer.png"
+    />
+
     <!-- Canonical URL -->
-    <link rel="canonical" href="https://mysticeggs.xyz/portfolio/projects/file-sharer.html">
-    
+    <link
+      rel="canonical"
+      href="https://mysticeggs.xyz/portfolio/projects/file-sharer.html"
+    />
+
     <!-- Favicon -->
-    <link rel="icon" type="image/png" href="../assets/navLogo.png">
-    
+    <link rel="icon" type="image/png" href="../assets/navLogo.png" />
+
     <!-- Theme Color -->
-    <meta name="theme-color" content="#000000">
-    
+    <meta name="theme-color" content="#000000" />
+
     <!-- Structured Data -->
     <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "SoftwareApplication",
-      "name": "File Sharer",
-      "applicationCategory": "UtilityApplication",
-      "operatingSystem": "Windows, macOS, Linux, Android, iOS, Web",
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "USD"
-      },
-      "creator": {
-        "@type": "Person",
-        "name": "Andrey Efimov"
-      },
-      "description": "A cross-platform file sharing application that enables seamless peer-to-peer file transfers between devices using WebRTC technology.",
-      "screenshot": "https://mysticeggs.xyz/portfolio/assets/projects/file-sharer.png"
-    }
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "File Sharer",
+        "applicationCategory": "UtilityApplication",
+        "operatingSystem": "Windows, macOS, Linux, Android, iOS, Web",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "creator": {
+          "@type": "Person",
+          "name": "Andrey Efimov"
+        },
+        "description": "A cross-platform file sharing application that enables seamless peer-to-peer file transfers between devices using WebRTC technology.",
+        "screenshot": "https://mysticeggs.xyz/portfolio/assets/projects/file-sharer.png"
+      }
     </script>
-    
-    <link rel="stylesheet" href="../styles/main.css">
-    <link rel="stylesheet" href="../styles/project.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-</head>
-<body>
+
+    <link rel="stylesheet" href="../styles/main.css" />
+    <link rel="stylesheet" href="../styles/project.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+  </head>
+  <body>
     <!-- Navigation -->
     <nav class="navbar" id="navbar">
-        <div class="nav-container">
-            <a href="../index.html" class="nav-logo">
-                <img src="../assets/navLogo.png" alt="Andrey Efimov Portfolio Logo" class="logo-img" width="40" height="40">
-            </a>
-            <ul class="nav-menu" id="nav-menu">
-                <li class="nav-item">
-                    <a href="../index.html#home" class="nav-link">Home</a>
-                </li>
-                <li class="nav-item">
-                    <a href="../index.html#about" class="nav-link">About</a>
-                </li>
-                <li class="nav-item">
-                    <a href="../index.html#projects" class="nav-link">Projects</a>
-                </li>
-                <li class="nav-item">
-                    <a href="../photos.html" class="nav-link">Photos</a>
-                </li>
-                <li class="nav-item">
-                    <a href="../index.html#contact" class="nav-link">Contact</a>
-                </li>
-            </ul>
-            <div class="nav-toggle" id="nav-toggle">
-                <span class="bar"></span>
-                <span class="bar"></span>
-                <span class="bar"></span>
-            </div>
+      <div class="nav-container">
+        <a
+          class="wordmark"
+          href="../index.html"
+          aria-label="Andrey Efimov, home"
+          >AE</a
+        >
+        <ul class="nav-menu" id="nav-menu">
+          <li class="nav-item">
+            <a href="../index.html" class="nav-link">Home</a>
+          </li>
+          <li class="nav-item">
+            <a href="../projects.html" class="nav-link">Projects</a>
+          </li>
+          <li class="nav-item">
+            <a href="../photos.html" class="nav-link">Photos</a>
+          </li>
+          <li class="nav-item">
+            <a href="../contact.html" class="nav-link">Contacts</a>
+          </li>
+        </ul>
+        <div class="nav-toggle" id="nav-toggle">
+          <span class="bar"></span>
+          <span class="bar"></span>
+          <span class="bar"></span>
         </div>
+      </div>
     </nav>
 
     <!-- Project Section -->
     <section class="project-section">
-        <div class="container">
-            <div class="project-header">
-                <a href="../index.html#projects" class="project-back-link">
-                    <i class="fas fa-arrow-left"></i> Back to Projects
-                </a>
-                <h1 class="project-title">File Sharer</h1>
-                <div class="project-meta">
-                    <span class="project-stack">Electron</span>
-                    <span class="project-stack">TypeScript</span>
-                    <span class="project-stack">WebRTC</span>
-                    <span class="project-stack">Node.js</span>
-                </div>
-            </div>
-            <div class="project-content">
-                <div class="project-image-wrapper">
-                    <img src="../assets/projects/file-sharer.png" alt="File Sharer - Peer-to-peer file sharing application using WebRTC" class="project-main-image" width="1200" height="800">
-                </div>
-                <div class="project-description">
-                    <h2>About</h2>
-                    <p>A cross-platform file sharing application that enables seamless peer-to-peer file transfers between devices using WebRTC technology. The application supports desktop (Windows, macOS, Linux), Android, iOS, and web clients, allowing users to share files directly between devices without uploading to cloud services.</p>
-                    <h2>Features</h2>
-                    <ul>
-                        <li>Peer-to-peer file transfer using WebRTC</li>
-                        <li>Cross-platform support (Desktop, Android, iOS, Web)</li>
-                        <li>Local network discovery for nearby devices</li>
-                        <li>Secure signaling server for connection establishment</li>
-                        <li>Real-time transfer progress and history</li>
-                        <li>Support for files and folders</li>
-                    </ul>
-                    <h2>Technologies</h2>
-                    <p>Built with Electron for desktop clients, TypeScript for type safety, WebRTC for peer-to-peer connections, WebSocket for signaling, Node.js for the signal server, and Firebase for push notifications.</p>
-                </div>
-            </div>
+      <div class="container">
+        <div class="project-header">
+          <a href="../projects.html" class="project-back-link">
+            <i class="fas fa-arrow-left"></i> Back to Projects
+          </a>
+          <h1 class="project-title">File Sharer</h1>
+          <div class="project-meta">
+            <span class="project-stack">Electron</span>
+            <span class="project-stack">TypeScript</span>
+            <span class="project-stack">WebRTC</span>
+            <span class="project-stack">Node.js</span>
+          </div>
         </div>
+        <div class="project-content">
+          <div class="project-image-wrapper">
+            <img
+              src="../assets/projects/file-sharer.png"
+              alt="File Sharer - Peer-to-peer file sharing application using WebRTC"
+              class="project-main-image"
+              width="1200"
+              height="800"
+            />
+          </div>
+          <div class="project-description">
+            <h2>About</h2>
+            <p>
+              A cross-platform file sharing application that enables seamless
+              peer-to-peer file transfers between devices using WebRTC
+              technology. The application supports desktop (Windows, macOS,
+              Linux), Android, iOS, and web clients, allowing users to share
+              files directly between devices without uploading to cloud
+              services.
+            </p>
+            <h2>Features</h2>
+            <ul>
+              <li>Peer-to-peer file transfer using WebRTC</li>
+              <li>Cross-platform support (Desktop, Android, iOS, Web)</li>
+              <li>Local network discovery for nearby devices</li>
+              <li>Secure signaling server for connection establishment</li>
+              <li>Real-time transfer progress and history</li>
+              <li>Support for files and folders</li>
+            </ul>
+            <h2>Technologies</h2>
+            <p>
+              Built with Electron for desktop clients, TypeScript for type
+              safety, WebRTC for peer-to-peer connections, WebSocket for
+              signaling, Node.js for the signal server, and Firebase for push
+              notifications.
+            </p>
+          </div>
+        </div>
+      </div>
     </section>
 
     <script src="../scripts/main.js"></script>
-</body>
+  </body>
 </html>

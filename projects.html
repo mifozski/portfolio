@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Projects — Andrey Efimov</title>
+    <meta
+      name="description"
+      content="Pet projects by Andrey Efimov, including MiniNote, SQLite Wasm Viewer, Quick Switcher, and File Sharer."
+    />
+    <meta name="author" content="Andrey Efimov" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://mysticeggs.xyz/projects.html" />
+    <meta property="og:title" content="Projects — Andrey Efimov" />
+    <meta
+      property="og:description"
+      content="Pet projects by Andrey Efimov, including MiniNote, SQLite Wasm Viewer, Quick Switcher, and File Sharer."
+    />
+    <meta property="og:image" content="https://mysticeggs.xyz/assets/me.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Projects — Andrey Efimov" />
+    <meta
+      name="twitter:description"
+      content="Pet projects by Andrey Efimov, including MiniNote, SQLite Wasm Viewer, Quick Switcher, and File Sharer."
+    />
+    <meta name="twitter:image" content="https://mysticeggs.xyz/assets/me.jpg" />
+    <link rel="canonical" href="https://mysticeggs.xyz/projects.html" />
+    <link rel="icon" type="image/png" href="assets/navLogo.png" />
+    <meta name="theme-color" content="#f3f0e9" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles/main.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="wordmark" href="index.html" aria-label="Andrey Efimov, home"
+        >AE</a
+      >
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="contact.html">Contacts</a>
+        <a href="projects.html" aria-current="page">Projects</a>
+        <a href="photos.html">Photos</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="page" id="top" aria-labelledby="work-title">
+        <div class="section-heading">
+          <h1 id="work-title">I have some <em>pet projects.</em></h1>
+        </div>
+
+        <div class="project-list">
+          <a class="project" href="projects/mininote.html">
+            <div class="project-copy">
+              <span class="project-index">01</span>
+              <h2>MiniNote</h2>
+              <p>
+                A local-first collaborative notebook built for quick, quiet
+                thinking.
+              </p>
+              <span class="project-meta"
+                >TypeScript · Loro CRDT · ProseMirror</span
+              >
+            </div>
+            <div class="project-visual project-visual-clear">
+              <img
+                src="assets/projects/mininote.png"
+                alt="MiniNote application interface"
+                width="600"
+                height="400"
+              />
+            </div>
+            <span class="project-arrow" aria-hidden="true">↗</span>
+          </a>
+
+          <a class="project" href="projects/sqlite-wasm-viewer.html">
+            <div class="project-copy">
+              <span class="project-index">02</span>
+              <h2>SQLite Wasm Viewer</h2>
+              <p>
+                A small browser-based tool for inspecting SQLite databases in
+                OPFS.
+              </p>
+              <span class="project-meta">TypeScript · SQLite Wasm · OPFS</span>
+            </div>
+            <div class="project-visual">
+              <img
+                src="assets/projects/sqlite-wasm-viewer.png"
+                alt="SQLite Wasm Viewer interface"
+                width="600"
+                height="400"
+                loading="lazy"
+              />
+            </div>
+            <span class="project-arrow" aria-hidden="true">↗</span>
+          </a>
+
+          <a class="project" href="projects/quick-switcher.html">
+            <div class="project-copy">
+              <span class="project-index">03</span>
+              <h2>Quick Switcher</h2>
+              <p>
+                A keyboard-first desktop app that puts your internet bookmarks
+                close at hand.
+              </p>
+              <span class="project-meta">Electron · TypeScript</span>
+            </div>
+            <div class="project-visual project-visual-clear">
+              <img
+                src="assets/projects/quick-switcher.png"
+                alt="Quick Switcher application interface"
+                height="400"
+                loading="lazy"
+                id="quick-switcher-image"
+              />
+            </div>
+            <span class="project-arrow" aria-hidden="true">↗</span>
+          </a>
+
+          <a class="project" href="projects/file-sharer.html">
+            <div class="project-copy">
+              <span class="project-index">04</span>
+              <h2>File Sharer</h2>
+              <p>
+                Direct peer-to-peer file sharing without sending files through a
+                server.
+              </p>
+              <span class="project-meta">Electron · TypeScript · WebRTC</span>
+            </div>
+            <div class="project-visual project-visual-clear">
+              <img
+                src="assets/projects/file-sharer.png"
+                alt="File Sharer application interface"
+                height="400"
+                loading="lazy"
+                id="file-sharer-image"
+              />
+            </div>
+            <span class="project-arrow" aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <!-- <footer>
+      <p></p>
+      <a href="#top">Back to top ↑</a>
+    </footer> -->
+    <script src="scripts/main.js"></script>
+  </body>
+</html>

@@ -392,7 +392,13 @@
       >
         <span>&times;</span>
       </button>
-      <img src="" alt="" class="photo-modal-image" id="photo-modal-image" />
+      <img
+        src=""
+        alt=""
+        class="photo-modal-image"
+        id="photo-modal-image"
+        draggable="false"
+      />
       <div
         class="photo-modal-loader"
         id="photo-modal-loader"
@@ -402,6 +408,29 @@
       >
         <span class="photo-modal-spinner" aria-hidden="true"></span>
         <span class="photo-modal-loader-text">Loading</span>
+      </div>
+      <div class="photo-modal-zoom" id="photo-modal-zoom" hidden>
+        <button
+          class="photo-modal-zoom-out"
+          id="photo-modal-zoom-out"
+          aria-label="Zoom out"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M5 12h14" />
+          </svg>
+        </button>
+        <button
+          class="photo-modal-zoom-reset"
+          id="photo-modal-zoom-reset"
+          aria-label="Reset zoom"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M9 4v5H4" />
+            <path d="M15 4v5h5" />
+            <path d="M9 20v-5H4" />
+            <path d="M15 20v-5h5" />
+          </svg>
+        </button>
       </div>
       <div class="photo-modal-nav">
         <button

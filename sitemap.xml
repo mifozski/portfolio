@@ -12,6 +12,22 @@
         <priority>1.0</priority>
     </url>
     
+    <!-- Projects Page -->
+    <url>
+        <loc>https://mysticeggs.xyz/projects.html</loc>
+        <lastmod>2026-10-17</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.9</priority>
+    </url>
+
+    <!-- Contacts Page -->
+    <url>
+        <loc>https://mysticeggs.xyz/contact.html</loc>
+        <lastmod>2026-10-17</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.7</priority>
+    </url>
+
     <!-- Photos Page -->
     <url>
         <loc>https://mysticeggs.xyz/photos.html</loc>

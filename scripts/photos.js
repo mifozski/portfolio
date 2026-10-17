@@ -5,9 +5,18 @@ const photoModalLoader = document.getElementById('photo-modal-loader');
 const photoModalClose = document.getElementById('photo-modal-close');
 const photoModalPrev = document.getElementById('photo-modal-prev');
 const photoModalNext = document.getElementById('photo-modal-next');
+const photoModalZoom = document.getElementById('photo-modal-zoom');
+const photoModalZoomOut = document.getElementById('photo-modal-zoom-out');
+const photoModalZoomReset = document.getElementById('photo-modal-zoom-reset');
 const photoItems = document.querySelectorAll('.photo-item');
+const ZOOM_LEVELS = [1, 2, 3];
+const PAN_THRESHOLD = 6;
 let currentPhotoIndex = 0;
 let photoLoadId = 0;
+let zoomLevel = 0;
+let panX = 0;
+let panY = 0;
+let pointerState = null;
 
 // Collect all photos from all collections into a flat array
 const allPhotos = Array.from(photoItems);
@@ -82,7 +91,55 @@ function showPhotoAt(index) {
     photoModalImage.addEventListener('error', onDone);
 }
 
+function applyZoom() {
+    const scale = ZOOM_LEVELS[zoomLevel];
+    if (zoomLevel === 0) {
+        panX = 0;
+        panY = 0;
+    }
+
+    photoModalImage.style.transform = `translate(${panX}px, ${panY}px) scale(${scale})`;
+    photoModal.classList.toggle('is-zoomed', zoomLevel > 0);
+    photoModal.classList.toggle('is-zoomed-max', zoomLevel === ZOOM_LEVELS.length - 1);
+    if (photoModalZoom) {
+        photoModalZoom.hidden = zoomLevel === 0;
+    }
+}
+
+function resetZoom() {
+    zoomLevel = 0;
+    panX = 0;
+    panY = 0;
+    pointerState = null;
+    photoModal.classList.remove('is-panning');
+    applyZoom();
+}
+
+function zoomTo(nextLevel, clientX, clientY) {
+    const next = ZOOM_LEVELS[nextLevel];
+    if (next === undefined || nextLevel === zoomLevel) return;
+
+    const currentScale = ZOOM_LEVELS[zoomLevel];
+    if (clientX != null && clientY != null) {
+        const rect = photoModal.getBoundingClientRect();
+        const originX = rect.left + rect.width / 2;
+        const originY = rect.top + rect.height / 2;
+        const localX = (clientX - originX - panX) / currentScale;
+        const localY = (clientY - originY - panY) / currentScale;
+        panX = clientX - originX - localX * next;
+        panY = clientY - originY - localY * next;
+    } else {
+        const ratio = next / currentScale;
+        panX *= ratio;
+        panY *= ratio;
+    }
+
+    zoomLevel = nextLevel;
+    applyZoom();
+}
+
 function openModal() {
+    resetZoom();
     showPhotoAt(currentPhotoIndex);
     photoModal.classList.add('active');
     document.body.style.overflow = 'hidden';
@@ -91,6 +148,7 @@ function openModal() {
 function closeModal() {
     photoLoadId += 1;
     setModalLoading(false);
+    resetZoom();
     photoModal.classList.remove('active');
     document.body.style.overflow = '';
 }
@@ -131,6 +189,71 @@ if (photoModalNext) {
         openModal();
     });
 }
+
+if (photoModalZoomOut) {
+    photoModalZoomOut.addEventListener('click', (e) => {
+        e.stopPropagation();
+        zoomTo(Math.max(0, zoomLevel - 1));
+    });
+}
+
+if (photoModalZoomReset) {
+    photoModalZoomReset.addEventListener('click', (e) => {
+        e.stopPropagation();
+        resetZoom();
+    });
+}
+
+photoModalImage.addEventListener('dragstart', (e) => {
+    e.preventDefault();
+});
+
+photoModalImage.addEventListener('pointerdown', (e) => {
+    if (!photoModal.classList.contains('active') || e.button !== 0) return;
+    pointerState = {
+        id: e.pointerId,
+        x: e.clientX,
+        y: e.clientY,
+        panX,
+        panY,
+        moved: false,
+    };
+    photoModalImage.setPointerCapture(e.pointerId);
+});
+
+photoModalImage.addEventListener('pointermove', (e) => {
+    if (!pointerState || e.pointerId !== pointerState.id) return;
+
+    const dx = e.clientX - pointerState.x;
+    const dy = e.clientY - pointerState.y;
+    if (!pointerState.moved && Math.hypot(dx, dy) < PAN_THRESHOLD) return;
+    if (zoomLevel === 0) {
+        pointerState.moved = true;
+        return;
+    }
+
+    pointerState.moved = true;
+    photoModal.classList.add('is-panning');
+    panX = pointerState.panX + dx;
+    panY = pointerState.panY + dy;
+    applyZoom();
+});
+
+function endPointer(e) {
+    if (!pointerState || e.pointerId !== pointerState.id) return;
+
+    const wasPan = pointerState.moved;
+    const { x, y } = pointerState;
+    pointerState = null;
+    photoModal.classList.remove('is-panning');
+
+    if (!wasPan && zoomLevel < ZOOM_LEVELS.length - 1) {
+        zoomTo(zoomLevel + 1, e.clientX ?? x, e.clientY ?? y);
+    }
+}
+
+photoModalImage.addEventListener('pointerup', endPointer);
+photoModalImage.addEventListener('pointercancel', endPointer);
 
 // Keyboard navigation (arrow keys)
 document.addEventListener('keydown', (e) => {
