@@ -199,44 +199,80 @@ img {
     opacity: 1;
 }
 
-.photo-modal-image {
+.photo-modal-frame {
+    position: relative;
     max-width: 90%;
     max-height: 90vh;
-    object-fit: contain;
-    border-radius: 4px;
-    opacity: 1;
+    min-width: 0;
+    min-height: 0;
     transform-origin: center center;
     cursor: zoom-in;
     user-select: none;
-    -webkit-user-drag: none;
     touch-action: none;
-    transition: opacity 0.2s ease, transform 0.08s ease;
+    line-height: 0;
+    transition: transform 0.08s ease;
 }
 
-.photo-modal.is-zoomed-max .photo-modal-image {
+.photo-modal.is-zoomed-max .photo-modal-frame {
     cursor: grab;
 }
 
-.photo-modal.is-panning .photo-modal-image {
+.photo-modal.is-panning .photo-modal-frame {
     cursor: grabbing;
-    transition: opacity 0.2s ease;
+    transition: none;
 }
 
-.photo-modal.is-loading .photo-modal-image {
+.photo-modal-preview,
+.photo-modal-image {
+    display: block;
+    max-width: 100%;
+    max-height: 90vh;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    border-radius: 4px;
+    user-select: none;
+    -webkit-user-drag: none;
+    pointer-events: none;
+}
+
+.photo-modal-image {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    opacity: 0;
+    transition: opacity 0.28s ease;
+}
+
+.photo-modal.is-full-ready .photo-modal-image {
+    opacity: 1;
+}
+
+.photo-modal.is-waiting .photo-modal-preview {
     opacity: 0;
 }
 
 .photo-modal-loader {
     position: absolute;
-    inset: 0;
+    top: 1.35rem;
+    left: 50%;
+    transform: translateX(-50%);
     display: flex;
-    flex-direction: column;
+    flex-direction: row;
     align-items: center;
     justify-content: center;
-    gap: 0.85rem;
+    gap: 0.5rem;
+    padding: 0.4rem 0.75rem 0.4rem 0.5rem;
+    border-radius: 999px;
+    background: rgba(0, 0, 0, 0.55);
+    border: 1px solid rgba(255, 255, 255, 0.16);
     pointer-events: none;
     opacity: 0;
     visibility: hidden;
+    z-index: 2002;
     transition: opacity 0.2s ease, visibility 0.2s ease;
 }
 
@@ -246,9 +282,9 @@ img {
 }
 
 .photo-modal-spinner {
-    width: 36px;
-    height: 36px;
-    border: 1.5px solid rgba(255, 255, 255, 0.18);
+    width: 14px;
+    height: 14px;
+    border: 1.5px solid rgba(255, 255, 255, 0.22);
     border-top-color: #fff;
     border-radius: 50%;
     animation: photo-modal-spin 0.7s linear infinite;

@@ -97,10 +97,14 @@ If nginx config test fails:
 
 ### Files Not Updating
 
-If files aren't updating:
+CSS and JS are cached for a year. `deploy.sh` rewrites those URLs in the
+uploaded HTML to `?v=<content hash>`, so a changed file gets a new URL and
+returning visitors fetch it. The files in this repo stay unstamped.
+
+If a publish still looks stale:
 - Check that rsync completed successfully
 - Verify file permissions: `ls -la /var/www/html/portfolio/`
-- Clear browser cache
+- Confirm HTML responses send `Cache-Control: no-cache` (see `nginx-config-snippet.conf`). Without that, browsers may keep the previous HTML, and with it the previous asset URLs, for a while.
 
 ## Excluded Files
 

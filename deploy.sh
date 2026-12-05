@@ -87,6 +87,26 @@ if [ "$DRY_RUN" = true ]; then
     RSYNC_OPTS="$RSYNC_OPTS --dry-run"
 fi
 
+# Copy into a temp tree and append a content hash to CSS/JS URLs.
+# Nginx caches those files for a year with Cache-Control: immutable, so the
+# URL has to change or returning visitors keep the previous file.
+STAGE="$(mktemp -d)"
+trap 'rm -rf "$STAGE"' EXIT
+
+echo -e "${YELLOW}Preparing a deploy snapshot...${NC}"
+rsync -a \
+    --exclude 'node_modules' \
+    --exclude '.git' \
+    --exclude '.DS_Store' \
+    --exclude '*.log' \
+    --exclude 'package-lock.json' \
+    --exclude '.gitignore' \
+    --exclude '.rsync-partial' \
+    ./ "$STAGE/"
+
+echo -e "${YELLOW}Stamping CSS and JS URLs with content hashes...${NC}"
+node scripts/stamp-assets.mjs "$STAGE"
+
 # Sync files to server (excluding node_modules, .git, etc.)
 echo -e "${YELLOW}Syncing files to server (rsync will only transfer changed files)...${NC}"
 echo -e "${BLUE}File change indicators:${NC}"
@@ -103,7 +123,7 @@ rsync $RSYNC_OPTS \
     --exclude 'package-lock.json' \
     --exclude '.gitignore' \
     --exclude '.rsync-partial' \
-    ./ ${SERVER_USER}@${SERVER}:${DEPLOY_PATH}/
+    "$STAGE"/ ${SERVER_USER}@${SERVER}:${DEPLOY_PATH}/
 
 # Count transferred files (if not dry run)
 if [ "$DRY_RUN" = false ]; then

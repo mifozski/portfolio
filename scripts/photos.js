@@ -1,5 +1,7 @@
 // Photo modal functionality
 const photoModal = document.getElementById('photo-modal');
+const photoModalFrame = document.getElementById('photo-modal-frame');
+const photoModalPreview = document.getElementById('photo-modal-preview');
 const photoModalImage = document.getElementById('photo-modal-image');
 const photoModalLoader = document.getElementById('photo-modal-loader');
 const photoModalClose = document.getElementById('photo-modal-close');
@@ -40,6 +42,11 @@ photoItems.forEach((item, index) => {
     });
 });
 
+function sameUrl(left, right) {
+    if (!left || !right) return false;
+    return new URL(left, document.baseURI).href === new URL(right, document.baseURI).href;
+}
+
 function setModalLoading(isLoading) {
     photoModal.classList.toggle('is-loading', isLoading);
     photoModal.setAttribute('aria-busy', isLoading ? 'true' : 'false');
@@ -53,31 +60,60 @@ function showPhotoAt(index) {
     if (!item) return;
 
     const source = item.querySelector('.photo-image');
-    const src = source.currentSrc || source.src;
+    const thumb = source.currentSrc || source.src;
+    const full = source.dataset.full || thumb;
     const requestId = ++photoLoadId;
+    const thumbReady = source.complete && source.naturalWidth > 0;
+    const alreadyFull =
+        sameUrl(photoModalImage.getAttribute('src'), full) &&
+        photoModalImage.complete &&
+        photoModalImage.naturalWidth > 0;
 
+    photoModalPreview.alt = source.alt;
     photoModalImage.alt = source.alt;
+    photoModal.classList.toggle('is-full-ready', alreadyFull);
+    photoModal.classList.toggle('is-waiting', !thumbReady && !alreadyFull);
 
-    const finish = () => {
-        if (requestId !== photoLoadId) return;
-        setModalLoading(false);
-    };
-
-    if (photoModalImage.src !== src) {
-        photoModalImage.src = src;
+    if (!thumbReady && !alreadyFull) {
+        const onThumb = () => {
+            photoModalPreview.removeEventListener('load', onThumb);
+            photoModalPreview.removeEventListener('error', onThumb);
+            if (requestId !== photoLoadId) return;
+            photoModal.classList.remove('is-waiting');
+        };
+        photoModalPreview.addEventListener('load', onThumb);
+        photoModalPreview.addEventListener('error', onThumb);
     }
 
-    if (photoModalImage.complete && photoModalImage.naturalWidth > 0) {
-        finish();
+    if (!sameUrl(photoModalPreview.getAttribute('src'), thumb)) {
+        photoModalPreview.src = thumb;
+    }
+
+    if (alreadyFull) {
+        setModalLoading(false);
+        return;
+    }
+
+    photoModalImage.removeAttribute('src');
+
+    if (full === thumb) {
+        photoModal.classList.remove('is-waiting');
+        setModalLoading(false);
         return;
     }
 
     setModalLoading(true);
 
-    const onDone = () => {
-        photoModalImage.removeEventListener('load', onDone);
-        photoModalImage.removeEventListener('error', onDone);
+    const reveal = () => {
         if (requestId !== photoLoadId) return;
+        photoModalImage.src = full;
+
+        const finish = () => {
+            if (requestId !== photoLoadId) return;
+            photoModal.classList.add('is-full-ready');
+            photoModal.classList.remove('is-waiting');
+            setModalLoading(false);
+        };
 
         if (typeof photoModalImage.decode === 'function') {
             photoModalImage.decode().then(finish).catch(finish);
@@ -87,8 +123,21 @@ function showPhotoAt(index) {
         finish();
     };
 
-    photoModalImage.addEventListener('load', onDone);
-    photoModalImage.addEventListener('error', onDone);
+    const preloader = new Image();
+    preloader.onload = () => {
+        if (requestId !== photoLoadId) return;
+        if (typeof preloader.decode === 'function') {
+            preloader.decode().then(reveal).catch(reveal);
+            return;
+        }
+        reveal();
+    };
+    preloader.onerror = () => {
+        if (requestId !== photoLoadId) return;
+        photoModal.classList.remove('is-waiting');
+        setModalLoading(false);
+    };
+    preloader.src = full;
 }
 
 function applyZoom() {
@@ -98,7 +147,7 @@ function applyZoom() {
         panY = 0;
     }
 
-    photoModalImage.style.transform = `translate(${panX}px, ${panY}px) scale(${scale})`;
+    photoModalFrame.style.transform = `translate(${panX}px, ${panY}px) scale(${scale})`;
     photoModal.classList.toggle('is-zoomed', zoomLevel > 0);
     photoModal.classList.toggle('is-zoomed-max', zoomLevel === ZOOM_LEVELS.length - 1);
     if (photoModalZoom) {
@@ -204,11 +253,11 @@ if (photoModalZoomReset) {
     });
 }
 
-photoModalImage.addEventListener('dragstart', (e) => {
+photoModalFrame.addEventListener('dragstart', (e) => {
     e.preventDefault();
 });
 
-photoModalImage.addEventListener('pointerdown', (e) => {
+photoModalFrame.addEventListener('pointerdown', (e) => {
     if (!photoModal.classList.contains('active') || e.button !== 0) return;
     pointerState = {
         id: e.pointerId,
@@ -218,10 +267,10 @@ photoModalImage.addEventListener('pointerdown', (e) => {
         panY,
         moved: false,
     };
-    photoModalImage.setPointerCapture(e.pointerId);
+    photoModalFrame.setPointerCapture(e.pointerId);
 });
 
-photoModalImage.addEventListener('pointermove', (e) => {
+photoModalFrame.addEventListener('pointermove', (e) => {
     if (!pointerState || e.pointerId !== pointerState.id) return;
 
     const dx = e.clientX - pointerState.x;
@@ -252,8 +301,8 @@ function endPointer(e) {
     }
 }
 
-photoModalImage.addEventListener('pointerup', endPointer);
-photoModalImage.addEventListener('pointercancel', endPointer);
+photoModalFrame.addEventListener('pointerup', endPointer);
+photoModalFrame.addEventListener('pointercancel', endPointer);
 
 // Keyboard navigation (arrow keys)
 document.addEventListener('keydown', (e) => {
